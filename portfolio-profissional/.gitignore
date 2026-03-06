@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Evita commitar .js gerados a partir de .ts/.vue em src (o build usa os fontes)
+src/**/*.js
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

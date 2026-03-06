@@ -40,6 +40,7 @@ const components: Record<
 
 const currentComponent = computed(() => {
   const pair = components[page.value] ?? components.home;
+  if (!pair) return null;
   return layoutStore.preferredLayout === "modern" ? pair.modern : pair.retro;
 });
 </script>

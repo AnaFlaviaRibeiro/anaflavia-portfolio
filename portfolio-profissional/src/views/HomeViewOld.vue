@@ -41,10 +41,24 @@
 
 <script setup lang="ts">
 import "../assets/crt.css";
+import XmodemDownload from "../components/XmodemDownload.vue";
+import { useXmodemDownload } from "../util/xmodemDownload";
 import Sobremim from "../app/module/sobremim/SobreMimViewOld.vue";
 import Projetos from "../app/module/projetos/ProjetosViewOld.vue";
 import Experiencias from "../app/module/experiencias/ExperienciasViewOld.vue";
 import Contatos from "../app/module/contatos/ContatosViewOld.vue";
+
+const {
+  sentinelRef,
+  inputRef,
+  command,
+  showPrompt,
+  showXmodem,
+  focusInput,
+  navigate,
+  onXmodemComplete,
+} = useXmodemDownload();
+void [sentinelRef, inputRef]; /* usados no template */
 </script>
 
 <style scoped>

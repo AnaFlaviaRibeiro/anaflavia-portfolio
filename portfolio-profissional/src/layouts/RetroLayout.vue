@@ -53,6 +53,7 @@ const {
   navigate,
   onXmodemComplete,
 } = useXmodemDownload();
+void [sentinelRef, inputRef]; /* usados no template */
 </script>
 
 <style scoped>

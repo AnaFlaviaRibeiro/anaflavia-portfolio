@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import "../assets/crt.css";
 
 const emit = defineEmits<{ complete: [] }>();
@@ -47,6 +47,10 @@ function startDownload() {
   }
   animation = requestAnimationFrame(tick);
 }
+
+onBeforeUnmount(() => {
+  if (animation !== null) cancelAnimationFrame(animation);
+});
 
 onMounted(() => {
   // Mostra "Waiting for sender..." um instante, depois inicia a barra
