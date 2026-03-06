@@ -11,54 +11,15 @@
       <Experiencias />
       <Contatos />
     </div>
-
-    <div class="layout-retro__sentinel" ref="sentinelRef" aria-hidden="true"></div>
-
-    <div
-      v-show="showPrompt"
-      class="terminal layout-retro__prompt"
-      @click="focusInput"
-    >
-      <div class="layout-retro__command-line">
-        <span class="layout-retro__prefix">&gt; </span>
-        <input
-          ref="inputRef"
-          v-model="command"
-          type="text"
-          class="layout-retro__input"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          @keydown.enter="navigate"
-        />
-        <span class="cursor"></span>
-      </div>
-    </div>
-
-    <XmodemDownload v-if="showXmodem" @complete="onXmodemComplete" />
   </div>
 </template>
 
 <script setup lang="ts">
 import "../assets/crt.css";
-import XmodemDownload from "../components/XmodemDownload.vue";
-import { useXmodemDownload } from "../util/xmodemDownload";
 import Sobremim from "../app/module/sobremim/SobreMimViewOld.vue";
 import Projetos from "../app/module/projetos/ProjetosViewOld.vue";
 import Experiencias from "../app/module/experiencias/ExperienciasViewOld.vue";
 import Contatos from "../app/module/contatos/ContatosViewOld.vue";
-
-const {
-  sentinelRef,
-  inputRef,
-  command,
-  showPrompt,
-  showXmodem,
-  focusInput,
-  navigate,
-  onXmodemComplete,
-} = useXmodemDownload();
-void [sentinelRef, inputRef]; /* usados no template */
 </script>
 
 <style scoped>
